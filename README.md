@@ -1,12 +1,10 @@
 # OpenReplicase Data
 
-Activity and copyability data for Eterna and AI designs of the 71-89 RNA polymerase ribozyme.
+Activity and copyability data for Eterna and AI designs of the 71-89 RNA polymerase ribozyme from the [OpenReplicase challenge](https://eternagame.org/challenges/15808754):
 
-- `Data/OpenReplicase_pilot_data.v1.0.0.csv` — pilot round, 960 designs, activity and copyability.
-- `Data/OpenReplicase_round1_data.v1.0.0.csv` — Round 1, 10,000 designs, activity only.
+- [`Data/OpenReplicase_pilot_data.v1.0.0.csv`](Data/OpenReplicase_pilot_data.v1.0.0.csv) — [Pilot round](https://eternagame.org/labs/14183416) with 960 designs, activity and copyability.
+- [`Data/OpenReplicase_round1_data.v1.0.0.csv`](Data/OpenReplicase_pilot_data.v1.0.0.csv) — [Round 1](https://eternagame.org/labs/14660266) with 10,000 designs, currently preliminary activity only.
 
-Both files carry `eterna_id`. Join on it, not on sequence. Round-1 copyability was measured in a
-separate library and is not in this release.
 
 ## `OpenReplicase_pilot_data.v1.0.0.csv`
 
@@ -34,15 +32,9 @@ separate library and is not in this release.
 | `window_f_0001` … `window_f_0031` | float | copied fraction for each of 31 tiled 30-nt windows at stride 5. Window *i* spans positions `1+5(i-1)` to `30+5(i-1)`; positions 181-213 fall outside every window |
 | `window_sn_0001` … `window_sn_0031` | float | signal-to-noise per window. Blank means undefined, not zero |
 
-The fraction and window columns are rounded to four decimals. Recomputing
-`ribozyme_activity_score` from them lands within 0.02, and `copyability_score` within 0.006. One
-design lands on the wrong side of the activity gate that way, so use the published score and
-`active` columns.
 
 ## `OpenReplicase_round1_data.v1.0.0.csv`
 
-10,000 rows, one per library member, listed in column order. A row is a library member, not a
-sequence: the 10,000 rows cover 9,638 distinct sequences.
 
 | column | type | meaning |
 |---|---|---|
@@ -64,8 +56,7 @@ sequence: the 10,000 rows cover 9,638 distinct sequences.
 | `n_ext20_bc0_0hr` … `n_ext20_bc3_48hr` | integer | of those reads, the ones reaching 20 nt into the template |
 
 35 designs have no qualifying barcode at both 1 h and 5 h; their `ribozyme_activity_score`, `active`
-and `n_cells` are empty. For the rest, the score and `n_cells` recompute from the `n_assigned` and
-`n_ext20` columns to within 1e-12.
+and `n_cells` are empty. 
 
 ## Release notes
 
@@ -75,7 +66,8 @@ Initial release.
 
 ## Credits
 
-Rhiju Das and Vivian Wu.
+Experiments - Rhiju Das and Vivian Wu.
+Advice and data curation - Deni Szokoli and Chaitanya Joshi.
 
 ## License
 
